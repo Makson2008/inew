@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff5f2">
+<title>My Love</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/cyrillic-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/cyrillic-500-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/latin-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/latin-500-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/cyrillic-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/cyrillic-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/latin-600.css">
+<style>
+:root{--bg:#fff6f3;--card:#ffffff;--ink:#3b2a30;--mute:#9a858b;--line:#f2e2e0;--rose:#e46f8a;--rose2:#f7b5c0;--peach:#ffd9c7;--lav:#d9cdf2;--mint:#cfe9dc;--sh:0 10px 30px rgba(196,120,130,.14)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font:15px/1.45 Manrope,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(120% 60% at 100% 0%,#ffe3e6 0%,transparent 60%),radial-gradient(90% 50% at 0% 10%,#ffeedd 0%,transparent 60%),var(--bg);background-attachment:fixed}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-variant-numeric:lining-nums}
+main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 110px)}
+.page{display:none}.page.on{display:block;animation:fi .35s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.hd h1{font-size:34px;line-height:1;font-style:italic}
+.ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.7);box-shadow:var(--sh);font-size:17px}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--sh);margin-bottom:14px;position:relative;overflow:hidden}
+.lbl{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.muted{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:14px}
+.btn.pri{background:linear-gradient(135deg,#ee7d97,#e2607f);color:#fff;box-shadow:0 8px 20px rgba(226,96,127,.35)}
+.btn.soft{background:#fff0f2;color:var(--rose)}
+.btn.w{width:100%}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;white-space:nowrap}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.empty{text-align:center;padding:28px 10px;color:var(--mute);font-size:14px}
+.empty b{display:block;font-size:34px;margin-bottom:6px}
+
+/* HOME */
+.hero{padding:24px 20px 20px;background:linear-gradient(160deg,#ffe0e6 0%,#ffd9c7 55%,#efe2ff 100%);text-align:center}
+.couple{display:flex;align-items:center;justify-content:center;gap:10px;font-size:26px;font-style:italic}
+.couple .h{color:var(--rose);font-style:normal;font-size:20px;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+.days{font-size:88px;line-height:1;margin-top:10px;letter-spacing:-.02em}
+.daysL{margin-top:8px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#a0727b;font-weight:600}
+.ymd{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.ymd div{background:rgba(255,255,255,.65);border-radius:14px;padding:8px 10px;min-width:58px}
+.ymd b{display:block;font-variant-numeric:lining-nums;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:500;line-height:1}
+.ymd span{font-size:10px;color:#a0727b;letter-spacing:.06em}
+.clock{margin-top:12px;font-variant-numeric:tabular-nums;font-size:13px;color:#a0727b}
+.since{font-size:12px;color:#a0727b;margin-top:4px}
+.ms{display:flex;align-items:center;gap:16px}
+.ring{width:74px;height:74px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:600}
+.ms h3{font-size:24px;line-height:1.1;font-style:italic;margin:3px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{background:#fff;border-radius:20px;padding:14px;box-shadow:var(--sh)}
+.stat b{display:block;font-variant-numeric:lining-nums;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:28px;line-height:1.05}
+.stat span{font-size:12px;color:var(--mute)}
+.stat i{font-style:normal;font-size:18px;float:right}
+.heartBtn{width:100%;height:64px;border-radius:22px;background:linear-gradient(135deg,#ff8fa6,#e2607f);color:#fff;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 26px rgba(226,96,127,.35);transition:transform .12s}
+.heartBtn:active{transform:scale(.97)}
+.hearts{display:flex;justify-content:space-between;font-size:13px;margin-top:12px;color:var(--mute)}
+.hearts b{color:var(--rose)}
+.note{background:linear-gradient(160deg,#fff 0%,#fff6f7 100%);border:1px dashed #f2bcc6}
+.note q{display:block;font-family:"Cormorant Garamond",serif;font-size:23px;font-style:italic;line-height:1.25;margin:8px 0 6px;quotes:"«" "»"}
+.idea{background:linear-gradient(160deg,#f1ebff,#fff)}
+.idea h3{font-size:22px;font-style:italic;line-height:1.2;margin:8px 0 12px}
+.qday{background:linear-gradient(160deg,#e6f5ee,#fff)}
+.qday p{font-family:"Cormorant Garamond",serif;font-size:21px;font-style:italic;line-height:1.25;margin-top:8px}
+.otd{display:flex;gap:12px;align-items:center}
+.otd img,.otd .ph{width:64px;height:64px;border-radius:16px;object-fit:cover;flex:none;background:var(--peach);display:grid;place-items:center;font-size:26px}
+.floatH{position:fixed;pointer-events:none;font-size:22px;z-index:99;animation:up 1.6s ease-out forwards}
+@keyframes up{to{transform:translateY(-220px) scale(1.6);opacity:0}}
+
+/* MEMORIES */
+.month{font-size:22px;font-style:italic;margin:18px 4px 10px;color:#a0727b}
+.mem{padding:0}
+.mem img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.mem .noimg{aspect-ratio:3/1;display:grid;place-items:center;font-size:40px;background:linear-gradient(135deg,var(--peach),var(--rose2))}
+.mem .body{padding:14px 16px 16px}
+.mem h3{font-size:24px;font-style:italic;line-height:1.1}
+.mem .meta{font-size:12px;color:var(--mute);margin:4px 0 8px}
+.mem p{font-size:14px;color:#6a5a5f;white-space:pre-wrap}
+.mem .acts{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.mem .acts button{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);font-size:15px}
+
+/* DREAMS */
+.prog{height:10px;border-radius:99px;background:#f6e6e6;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#f7a1b3,#e2607f);border-radius:99px;transition:width .5s}
+.cats{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 12px;padding:2px 18px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.dr{display:flex;align-items:center;gap:12px;padding:13px 14px;background:#fff;border-radius:18px;margin-bottom:8px;box-shadow:0 4px 14px rgba(196,120,130,.08)}
+.dr .ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--rose2);flex:none;display:grid;place-items:center;color:#fff;font-size:14px;transition:.2s}
+.dr.done .ck{background:var(--rose);border-color:var(--rose)}
+.dr.done .tx{text-decoration:line-through;color:var(--mute)}
+.dr .tx{flex:1;font-size:15px}
+.dr .tx small{display:block;font-size:11.5px;color:var(--mute);text-decoration:none}
+.dr .del{color:#d6b9be;font-size:18px;padding:4px}
+
+/* DATES */
+.dt{display:flex;align-items:center;gap:14px;padding:14px;background:#fff;border-radius:20px;margin-bottom:10px;box-shadow:var(--sh)}
+.dt .em{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:var(--peach);flex:none}
+.dt .tx{flex:1}
+.dt .tx b{display:block;font-weight:600}
+.dt .tx span{font-size:12px;color:var(--mute)}
+.dt .left{text-align:right}
+.dt .left b{display:block;font-variant-numeric:lining-nums;font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500;line-height:1}
+.dt .left span{font-size:11px;color:var(--mute)}
+
+/* NAV */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);width:min(440px,calc(100% - 24px));height:66px;border-radius:24px;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 12px 34px rgba(160,90,100,.18);display:flex;align-items:center;justify-content:space-around;z-index:20}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:var(--mute);font-weight:600;width:60px}
+nav button span{font-size:20px;filter:grayscale(1) opacity(.6);transition:.2s}
+nav button.on{color:var(--rose)}nav button.on span{filter:none;transform:translateY(-2px)}
+nav .plus{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#ff8fa6,#e2607f);color:#fff;font-size:28px;box-shadow:0 10px 22px rgba(226,96,127,.4);margin-top:-26px;display:grid;place-items:center}
+
+/* SHEET */
+.scrim{position:fixed;inset:0;background:rgba(60,30,40,.3);backdrop-filter:blur(3px);z-index:40;opacity:0;pointer-events:none;transition:.25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:#fffaf8;border-radius:28px 28px 0 0;padding:10px 20px calc(env(safe-area-inset-bottom) + 20px);z-index:41;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-height:92vh;overflow-y:auto}
+.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:9px;background:#ead6d6;margin:0 auto 14px}
+.sheet h2{font-size:30px;font-style:italic;margin-bottom:14px}
+.f{margin-bottom:12px}
+.f label{display:block;font-size:12px;color:var(--mute);margin:0 0 6px 4px;font-weight:600}
+.f input,.f textarea,.f select{width:100%;border:1px solid var(--line);background:#fff;border-radius:16px;padding:13px 14px;font-size:16px;outline:none}
+.f input:focus,.f textarea:focus{border-color:var(--rose2)}
+.f textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.addMenu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.addMenu button{background:#fff;border-radius:20px;padding:18px 14px;text-align:left;box-shadow:var(--sh)}
+.addMenu b{display:block;font-size:26px;margin-bottom:6px}
+.addMenu span{font-weight:600}
+.photoPick{display:block;border:2px dashed #f0c9cf;border-radius:18px;padding:18px;text-align:center;color:var(--rose);font-weight:600;cursor:pointer;background:#fff}
+.photoPick img{max-width:100%;max-height:220px;border-radius:12px;display:block;margin:0 auto}
+.emo{display:flex;gap:6px;flex-wrap:wrap}
+.emo button{width:42px;height:42px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:20px}
+.emo button.on{border-color:var(--rose);background:#fff0f2}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-120%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;z-index:60;transition:transform .35s;max-width:90%;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.banner{font-size:12.5px;background:#fff3d9;color:#7a5a1e;border-radius:14px;padding:10px 12px;margin-bottom:12px;display:none}
+.notes .n{padding:12px 14px;border-radius:18px;margin-bottom:8px;max-width:85%;font-size:14.5px;white-space:pre-wrap}
+.notes .n small{display:block;font-size:11px;opacity:.6;margin-top:4px}
+.notes .me{background:linear-gradient(135deg,#ff8fa6,#e2607f);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
+.notes .them{background:#fff;box-shadow:var(--sh);border-bottom-left-radius:6px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.who button{background:#fff;border-radius:20px;padding:22px 10px;box-shadow:var(--sh);font-size:22px;font-family:"Cormorant Garamond",serif;font-style:italic}
+.who button.on{outline:2px solid var(--rose)}
+
+/* FEATURES */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.feat button{background:#fff;border-radius:22px;padding:16px;text-align:left;box-shadow:var(--sh);display:flex;flex-direction:column;gap:4px}
+.feat b{font-size:28px;line-height:1}
+.feat span{font-weight:600;font-size:14.5px;line-height:1.2}
+.feat small{font-size:12px;color:var(--mute)}
+#map{height:min(58vh,520px);border-radius:24px;overflow:hidden;box-shadow:var(--sh);background:#f3e9e6;position:relative;z-index:1}
+.pin{width:38px;height:38px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:linear-gradient(135deg,#ff8fa6,#e2607f);display:grid;place-items:center;box-shadow:0 6px 14px rgba(226,96,127,.45);border:2px solid #fff}
+.pin i{transform:rotate(45deg);font-style:normal;font-size:17px}
+.leaflet-div-icon{background:none;border:0}
+.leaflet-popup-content-wrapper{border-radius:16px;font-family:Manrope,system-ui,sans-serif}
+.leaflet-popup-content b{font-size:15px}
+.plist{display:flex;gap:8px;overflow-x:auto;margin:12px -18px 0;padding:2px 18px;scrollbar-width:none}
+.plist::-webkit-scrollbar{display:none}
+.qz h3{font-size:26px;font-style:italic;line-height:1.15;margin:8px 0 14px}
+.qrow{background:#fff;border-radius:18px;padding:13px 14px;margin-bottom:8px;box-shadow:0 4px 14px rgba(196,120,130,.08)}
+.qrow b{display:block;font-size:14px;margin-bottom:6px}
+.qrow .ans{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+.qrow .ans div{background:#fff6f7;border-radius:12px;padding:8px 10px}
+.qrow .ans small{display:block;font-size:10.5px;color:var(--mute);margin-bottom:2px}
+.qrow .judge{display:flex;gap:8px;margin-top:8px}
+.qrow .judge button{flex:1;height:36px;border-radius:12px;font-weight:600;font-size:13px}
+.qrow.new{outline:2px solid var(--rose2)}
+.score{display:flex;gap:10px}
+.score div{flex:1;background:#fff6f7;border-radius:16px;padding:12px;text-align:center}
+.score b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:500;line-height:1;font-variant-numeric:lining-nums}
+.score span{font-size:11.5px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+ <div class="banner" id="banner"></div>
+
+ <!-- HOME -->
+ <section class="page on" id="p-home">
+  <div class="hd"><h1 class="serif">My Love</h1><button class="ic" id="setBtn" aria-label="Налаштування">⚙︎</button></div>
+  <div class="card hero" id="hero"></div>
+  <button class="heartBtn" id="heartBtn">💗 Думаю про тебе</button>
+  <div class="hearts" id="heartsInfo"></div>
+  <div style="height:14px"></div>
+  <div class="card" id="msCard"></div>
+  <div class="feat" id="feat"></div>
+  <div class="grid2" id="stats"></div>
+  <div class="card note" id="noteCard"></div>
+  <div class="card" id="otdCard" style="display:none"></div>
+  <div class="card qday" id="qCard"></div>
+  <div class="card idea" id="ideaCard"></div>
+ </section>
+
+ <!-- MAP -->
+ <section class="page" id="p-map">
+  <div class="hd"><h1 class="serif">Наша мапа</h1><button class="ic" data-p="home" aria-label="Назад">✕</button></div>
+  <p class="muted" style="margin:-4px 0 12px;font-size:13.5px">Тапни на мапі, щоб позначити ваше місце 📍</p>
+  <div id="map"></div>
+  <button class="btn soft w" id="hereBtn" style="margin-top:12px">📍 Позначити, де ми зараз</button>
+  <div class="plist" id="placeList"></div>
+ </section>
+
+ <!-- QUIZ -->
+ <section class="page" id="p-quiz">
+  <div class="hd"><h1 class="serif" style="font-size:30px">Наскільки ти мене знаєш</h1><button class="ic" data-p="home" aria-label="Назад">✕</button></div>
+  <div class="card" id="qzTop"></div>
+  <div class="card qz" id="qzBody"></div>
+  <div id="qzList"></div>
+ </section>
+
+ <!-- MEMORIES -->
+ <section class="page" id="p-mem">
+  <div class="hd"><h1 class="serif">Наші спогади</h1><button class="ic" data-add="mem">＋</button></div>
+  <div class="cats" id="memF"></div>
+  <div id="memList"></div>
+ </section>
+
+ <!-- DREAMS -->
+ <section class="page" id="p-dream">
+  <div class="hd"><h1 class="serif">Мрії та плани</h1><button class="ic" data-add="dream">＋</button></div>
+  <div class="card" id="dreamTop"></div>
+  <div class="cats" id="dreamF"></div>
+  <div id="dreamList"></div>
+ </section>
+
+ <!-- DATES -->
+ <section class="page" id="p-dates">
+  <div class="hd"><h1 class="serif">Важливі дати</h1><button class="ic" data-add="date">＋</button></div>
+  <div id="dateList"></div>
+  <div class="hd" style="margin-top:22px"><h1 class="serif" style="font-size:28px">Записки</h1><button class="ic" data-add="note">✎</button></div>
+  <div class="notes" id="noteList"></div>
+ </section>
+</main>
+
+<nav>
+ <button class="on" data-p="home"><span>💞</span>Ми</button>
+ <button data-p="mem"><span>📸</span>Спогади</button>
+ <button class="plus" id="plus" aria-label="Додати">＋</button>
+ <button data-p="dream"><span>✨</span>Мрії</button>
+ <button data-p="dates"><span>📅</span>Дати</button>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div id="sheetIn"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="file" accept="image/*" hidden>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5;
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=String(s||'').split('-').map(Number);return y?new Date(y,m-1,d):null;};
+const MON=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const MONN=['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
+const nice=d=>d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();
+const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const k=n%10;return n>10&&n<20?c:k>1&&k<5?b:k===1?a:c;};
+const fmt=n=>Math.round(n).toLocaleString('uk-UA').replace(/,/g,' ');
+let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2300);}
+
+/* ---------- STORE (shared db або локально) ---------- */
+const S={db:null,assets:null,local:true,data:{couple:[],memories:[],dreams:[],dates:[],notes:[],hearts:[],places:[],quiz:[]},ready:{}};
+const LKEY='mylove-local-';
+function lget(c){try{return JSON.parse(localStorage.getItem(LKEY+c)||'{}');}catch(e){return{};}}
+function lput(c,o){try{localStorage.setItem(LKEY+c,JSON.stringify(o));}catch(e){toast('Пам’ять телефону заповнена');}}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const store={
+ async set(c,id,obj){if(S.fire){await S.F.setDoc(S.F.doc(S.fdb,'couples',S.code,c,id),obj);return;}
+  if(S.local){const o=lget(c);o[id]=obj;lput(c,o);onData(c,Object.entries(o).map(([k,v])=>({id:k,...v})),false);return;}
+  await S.db.collection(c).doc(id).set(obj);},
+ async add(c,obj){return store.set(c,uid(),obj);},
+ async del(c,id){if(S.fire){await S.F.deleteDoc(S.F.doc(S.fdb,'couples',S.code,c,id));return;}
+  if(S.local){const o=lget(c);delete o[id];lput(c,o);onData(c,Object.entries(o).map(([k,v])=>({id:k,...v})),false);return;}
+  await S.db.collection(c).doc(id).delete();}
+};
+async function safe(p,ok){try{await p;ok&&toast(ok);}catch(e){toast(e&&e.code==='quota_exceeded'?'Сховище заповнене':'Не вдалося зберегти, спробуй ще раз');console.warn(e);}}
+const COLS=['couple','memories','dreams','dates','notes','hearts','places','quiz'];
+const acc=n=>/а$/.test(n)?n.slice(0,-1)+'у':/я$/.test(n)?n.slice(0,-1)+'ю':n;
+const gen=n=>/а$/.test(n)?n.slice(0,-1)+'и':/я$/.test(n)?n.slice(0,-1)+'і':n+'а';
+function startLocal(){S.local=true;COLS.forEach(c=>{const o=lget(c);onData(c,Object.entries(o).map(([k,v])=>({id:k,...v})),false);});}
+const FB='https://www.gstatic.com/firebasejs/10.12.2/';
+const FCFG={apiKey:"AIzaSyAkzt5_plidbaXAWlm_MVE1fFNLMKWEmac",authDomain:"my-love-b98d2.firebaseapp.com",projectId:"my-love-b98d2",storageBucket:"my-love-b98d2.firebasestorage.app",messagingSenderId:"310029303057",appId:"1:310029303057:web:81b59f95546c722b1e60b0"};
+const CKEY='mylove-code';
+const inClaude=()=>!!(window.claude&&claude.use);
+async function boot(){
+ if(inClaude()){
+  let db=null;
+  try{db=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),12000))]);}catch(e){db=null;}
+  if(!db){startLocal();showBanner('Зараз дані зберігаються тільки на цьому телефоні.');return;}
+  S.db=db;S.local=false;
+  try{S.assets=await claude.use('assets');}catch(e){S.assets=null;}
+  const t=setTimeout(()=>showBanner('Не вдається з’єднатися. Перевір інтернет — дані підтягнуться самі.'),10000);
+  COLS.forEach(c=>{
+   db.collection(c).onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(t);hideBanner();}onData(c,s.docs.map(d=>({id:d.id,...d.data()})),s.metadata.fromCache);},
+    e=>{clearTimeout(t);showBanner('Немає доступу до спільних даних.');});
+  });
+  return;
+ }
+ const m=location.hash.match(/c=([A-Za-z0-9]{24,64})/);
+ if(m){localStorage.setItem(CKEY,m[1]);try{history.replaceState(null,'',location.pathname);}catch(e){}}
+ const code=localStorage.getItem(CKEY);
+ if(code){await startFire(code);return;}
+ if(localStorage.getItem('mylove-nosync')){startLocal();return;}
+ openPair();
+}
+async function loadFire(){
+ if(S.F)return;
+ const A=await import(FB+'firebase-app.js'),F=await import(FB+'firebase-firestore.js');
+ const app=A.initializeApp(FCFG);
+ let fdb;try{fdb=F.initializeFirestore(app,{localCache:F.persistentLocalCache()});}catch(e){fdb=F.getFirestore(app);}
+ S.F=F;S.fdb=fdb;
+}
+async function startFire(code){
+ try{await loadFire();}catch(e){console.warn(e);startLocal();showBanner('Не вдалося підключитись до спільної бази. Перевір інтернет і відкрий програму знову.');return;}
+ S.fire=true;S.local=false;S.code=code;S.ready={};
+ const t=setTimeout(()=>showBanner('Немає інтернету — покажу збережене, нове підтягнеться само.'),10000);
+ COLS.forEach(c=>{
+  S.F.onSnapshot(S.F.collection(S.fdb,'couples',code,c),s=>{if(!s.metadata.fromCache){clearTimeout(t);hideBanner();}onData(c,s.docs.map(d=>({id:d.id,...d.data()})),s.metadata.fromCache);},
+   e=>{clearTimeout(t);console.warn(e);showBanner('Немає доступу до спільної бази.');});
+ });
+}
+function newCode(){const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789',r=new Uint32Array(28);crypto.getRandomValues(r);return [...r].map(x=>a[x%a.length]).join('');}
+function pairLink(){return location.origin+location.pathname+'#c='+S.code;}
+function openPair(){
+ openSheet(`<h2 class="serif">Програма для двох 💞</h2>
+ <p class="muted" style="margin:-6px 0 16px">Створи вашу пару і надішли посилання Христині. Тоді все, що ви пишете й додаєте, буде видно обом.</p>
+ <button class="btn pri w" id="pCreate">💞 Створити нашу пару</button>
+ <div class="f" style="margin-top:18px"><label>Або встав посилання/код від партнера</label><input id="pCode" placeholder="Код пари" autocapitalize="off" autocorrect="off"></div>
+ <button class="btn soft w" id="pJoin">Приєднатися</button>
+ <button class="btn w muted" id="pSkip" style="margin-top:6px">Поки без синхронізації</button>`,()=>{
+  $('#pCreate').onclick=async()=>{
+   const b=$('#pCreate');b.disabled=true;b.textContent='Створюю…';
+   const code=newCode();
+   try{await loadFire();}catch(e){b.disabled=false;b.textContent='💞 Створити нашу пару';return toast('Немає інтернету, спробуй ще раз');}
+   S.fire=true;S.code=code;
+   try{for(const c of COLS){const o=lget(c);for(const [id,v] of Object.entries(o))await store.set(c,id,v);}}catch(e){console.warn(e);}
+   localStorage.setItem(CKEY,code);S.fire=false;
+   closeSheet();await startFire(code);setTimeout(()=>{if(couple()){localStorage.setItem('mylove-shared','1');openShare();}},1800);
+  };
+  $('#pJoin').onclick=async()=>{
+   const v=$('#pCode').value.trim(),mm=v.match(/([A-Za-z0-9]{24,64})\s*$/);
+   if(!mm)return toast('Код не схожий на правильний');
+   localStorage.setItem(CKEY,mm[1]);closeSheet();await startFire(mm[1]);toast('Підключено 💞');
+  };
+  $('#pSkip').onclick=()=>{localStorage.setItem('mylove-nosync','1');closeSheet();startLocal();};
+ });
+}
+function openShare(){
+ if(!S.code)return openPair();
+ const link=pairLink();
+ openSheet(`<h2 class="serif">Запроси ${esc(acc(partner()))} 💌</h2>
+ <p class="muted" style="margin:-6px 0 14px">Надішли їй це посилання. Хай відкриє його в Safari і додасть на початковий екран — і у вас буде одна спільна програма.</p>
+ <div class="f"><input id="shL" readonly value="${esc(link)}"></div>
+ <button class="btn pri w" id="shGo">Надіслати посилання</button>
+ <p class="muted" style="font-size:12px;margin-top:12px">Не публікуй це посилання — хто його має, бачить ваші дані.</p>`,()=>{
+  $('#shGo').onclick=async()=>{
+   try{if(navigator.share){await navigator.share({title:'My Love 💞',url:link});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+   try{await navigator.clipboard.writeText(link);toast('Посилання скопійовано');}catch(e){$('#shL').select();toast('Скопіюй посилання вручну');}
+  };
+ });
+}
+function showBanner(t){const b=$('#banner');b.textContent=t;b.style.display='block';}
+function hideBanner(){$('#banner').style.display='none';}
+let lastPartnerHearts=null;
+function onData(c,rows,cache){
+ S.data[c]=rows;if(!cache)S.ready[c]=true;
+ if(c==='couple')checkSetup();
+ if(c==='hearts'){const p=partnerHeartsToday();if(lastPartnerHearts!==null&&p>lastPartnerHearts)burst(innerWidth/2,innerHeight*.45,6);lastPartnerHearts=p;}
+ render();
+}
+
+/* ---------- COUPLE / IDENTITY ---------- */
+const couple=()=>S.data.couple.find(r=>r.id==='main');
+const me=()=>{const v=localStorage.getItem('mylove-me');return v===null?null:+v;};
+const names=()=>{const c=couple();return c&&c.names||['Максим','Христина'];};
+const partner=()=>names()[1-(me()??0)];
+let setupShown=false;
+function checkSetup(){
+ const c=couple();
+ if(!c&&S.ready.couple&&!setupShown){setupShown=true;openSetup(true);return;}
+ if(c&&me()===null&&!setupShown){setupShown=true;openWho();}
+}
+
+/* ---------- HOME ---------- */
+function since(){const c=couple();return c?parse(c.start):null;}
+function breakdown(s,now){let y=now.getFullYear()-s.getFullYear(),m=now.getMonth()-s.getMonth(),d=now.getDate()-s.getDate();if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}if(m<0){y--;m+=12;}return{y,m,d};}
+function milestones(s){
+ const ev=[];const add=(d,l,k)=>ev.push({d,l,k});
+ [50,100,150,200,300,500,700,777,1000,1111,1500,2000,2222,2500,3000,3333,4000,5000,10000].forEach(n=>add(new Date(s.getTime()+n*DAY),n+' '+plural(n,'день','дні','днів')+' разом','d'));
+ for(let i=1;i<12;i++)add(new Date(s.getFullYear(),s.getMonth()+i,s.getDate()),i+' '+plural(i,'місяць','місяці','місяців')+' разом','m');
+ for(let i=1;i<=60;i++)add(new Date(s.getFullYear()+i,s.getMonth(),s.getDate()),i===1?'Перша річниця':i+'-та річниця','y');
+ return ev.sort((a,b)=>a.d-b.d);
+}
+function renderHero(){
+ const s=since(),[a,b]=names(),now=new Date();
+ if(!s){$('#hero').innerHTML=`<div class="couple serif">${esc(a)} <span class="h">♥</span> ${esc(b)}</div><div class="since" style="margin-top:14px">Вкажи дату початку стосунків у налаштуваннях ⚙︎</div>`;return;}
+ const days=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-s)/DAY);
+ const {y,m,d}=breakdown(s,now);
+ const ms=now-s,h=Math.floor(ms/36e5),mi=Math.floor(ms/6e4)%60,se=Math.floor(ms/1e3)%60;
+ $('#hero').innerHTML=`<div class="couple serif">${esc(a)} <span class="h">♥</span> ${esc(b)}</div>
+  <div class="days serif">${fmt(days)}</div><div class="daysL">${plural(days,'день','дні','днів')} разом</div>
+  <div class="ymd"><div><b>${y}</b><span>${plural(y,'рік','роки','років')}</span></div><div><b>${m}</b><span>${plural(m,'місяць','місяці','місяців')}</span></div><div><b>${d}</b><span>${plural(d,'день','дні','днів')}</span></div></div>
+  <div class="clock" id="clock">${fmt(h)} год · ${pad(mi)} хв · ${pad(se)} с</div>
+  <div class="since">з ${nice(s)}</div>`;
+}
+function tick(){const s=since(),e=$('#clock');if(!s||!e)return;const ms=Date.now()-s;e.textContent=`${fmt(Math.floor(ms/36e5))} год · ${pad(Math.floor(ms/6e4)%60)} хв · ${pad(Math.floor(ms/1e3)%60)} с`;}
+function renderMs(){
+ const s=since();if(!s){$('#msCard').style.display='none';return;}$('#msCard').style.display='';
+ const now=new Date(),ev=milestones(s);const i=ev.findIndex(e=>e.d>now);const nx=ev[i],pv=i>0?ev[i-1].d:s;
+ const left=Math.ceil((nx.d-now)/DAY),p=Math.max(0,Math.min(1,(now-pv)/(nx.d-pv))),C=2*Math.PI*32;
+ $('#msCard').innerHTML=`<div class="ms"><div class="ring"><svg width="74" height="74"><circle cx="37" cy="37" r="32" fill="none" stroke="#fbe4e7" stroke-width="7"/><circle cx="37" cy="37" r="32" fill="none" stroke="url(#gr)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#f7a1b3"/><stop offset="1" stop-color="#e2607f"/></linearGradient></defs></svg><b>${Math.round(p*100)}%</b></div>
+  <div><div class="lbl">Наступна подія</div><h3 class="serif">${esc(nx.l)}</h3><div class="muted" style="font-size:13px">через ${left} ${plural(left,'день','дні','днів')} · ${nice(nx.d)}</div></div></div>`;
+}
+function renderStats(){
+ const s=since();if(!s){$('#stats').innerHTML='';return;}
+ const ms=Date.now()-s,days=ms/DAY,mem=S.data.memories.length,dr=S.data.dreams,dd=dr.filter(x=>x.done).length;
+ const hearts=S.data.hearts.reduce((a,r)=>a+(+r.n||0),0);
+ const cells=[['⏳',fmt(ms/36e5),'годин разом'],['🌅',fmt(days),'заходів сонця'],['💓',fmt(ms/6e4*72/1e6)+' млн','ударів серця'],['🥂',fmt(days/7),'вихідних разом'],['📸',mem,plural(mem,'спогад','спогади','спогадів')],['✨',dd+' / '+dr.length,'мрій здійснено'],['💗',fmt(hearts),'«думаю про тебе»'],['🌙',fmt(days/29.5),'повних місяців']];
+ $('#stats').innerHTML=cells.map(([i,b,t])=>`<div class="stat"><i>${i}</i><b>${b}</b><span>${t}</span></div>`).join('');
+}
+function heartsDoc(who){return S.data.hearts.find(r=>r.id===ymd(new Date())+'_'+who);}
+function partnerHeartsToday(){const m=me();if(m===null)return 0;const r=heartsDoc(1-m);return r?+r.n||0:0;}
+function renderHearts(){
+ const m=me();if(m===null){$('#heartsInfo').innerHTML='';return;}
+ const mine=heartsDoc(m),th=partnerHeartsToday();
+ $('#heartsInfo').innerHTML=`<span>Ти сьогодні: <b>${mine?mine.n:0}</b></span><span>${esc(partner())} думала про тебе: <b>${th}</b> ${plural(th,'раз','рази','разів')}</span>`.replace('думала',me()===1?'думав':'думала');
+}
+let heartBusy=false;
+$('#heartBtn').onclick=async e=>{
+ const m=me();if(m===null){openWho();return;}
+ burst(e.clientX||innerWidth/2,e.clientY||innerHeight/2,8);if(navigator.vibrate)navigator.vibrate(30);
+ if(heartBusy)return;heartBusy=true;
+ const id=ymd(new Date())+'_'+m,cur=heartsDoc(m);
+ await safe(store.set('hearts',id,{who:m,day:ymd(new Date()),n:(cur?+cur.n||0:0)+1}));heartBusy=false;
+};
+function burst(x,y,n){for(let i=0;i<n;i++){const h=document.createElement('div');h.className='floatH';h.textContent=['💗','💖','💕','❤️'][i%4];h.style.left=(x-12+(Math.random()-.5)*120)+'px';h.style.top=(y-10)+'px';h.style.animationDelay=(i*.06)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),2000);}}
+function renderNote(){
+ const m=me(),list=[...S.data.notes].sort((a,b)=>(b.ts||0)-(a.ts||0));
+ const last=list.find(n=>n.who!==m)||list[0];
+ $('#noteCard').innerHTML=last?`<div class="lbl">Записка від ${esc(names()[last.who]||'')}</div><q>${esc(last.text)}</q><div class="muted" style="font-size:12px">${new Date(last.ts).toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</div><div style="margin-top:12px"><button class="btn soft" data-add="note">✎ Відповісти</button></div>`
+  :`<div class="lbl">Записки</div><q>Напиши щось тепле для ${esc(gen(partner()))} — вона побачить це тут.</q><div style="margin-top:12px"><button class="btn soft" data-add="note">✎ Написати записку</button></div>`;
+ if(me()===1)$('#noteCard').innerHTML=$('#noteCard').innerHTML.replace('вона побачить','він побачить');
+}
+function renderOTD(){
+ const now=new Date(),hit=S.data.memories.filter(x=>{const d=parse(x.date);return d&&d.getDate()===now.getDate()&&d.getMonth()===now.getMonth()&&d.getFullYear()<now.getFullYear();});
+ const c=$('#otdCard');if(!hit.length){c.style.display='none';return;}
+ const x=hit[0],d=parse(x.date),yrs=now.getFullYear()-d.getFullYear();
+ c.style.display='';c.innerHTML=`<div class="lbl">Цей день ${yrs===1?'рік':yrs+' '+plural(yrs,'рік','роки','років')} тому</div><div class="otd" style="margin-top:10px">${photoTag(x,'')||'<div class="ph">'+esc(x.mood||'💞')+'</div>'}<div><b class="serif" style="font-size:22px;font-style:italic">${esc(x.title)}</b><div class="muted" style="font-size:12px">${nice(d)}${x.place?' · '+esc(x.place):''}</div></div></div>`;
+}
+const QS=['Який наш спільний момент ти згадуєш найчастіше?','Куди б ти поїхав(-ла) зі мною, якби завтра була відпустка?','Що я роблю такого, від чого тобі одразу тепло?','Яка пісня — точно про нас?','Чого ти хочеш навчитися разом зі мною?','Яким був твій перший висновок про мене?','Яке наше побачення було найкращим і чому?','Що ми точно маємо зробити до кінця року?','Яка твоя улюблена моя звичка?','Як виглядає наша ідеальна неділя?','Про що ти мрієш, але ще не казав(-ла) мені?','Яка страва асоціюється в тебе з нами?','Що тебе найбільше здивувало в мені?','Яку традицію ми могли б почати?','Чим я тебе підтримав(-ла), коли було важко?','Який фільм ми маємо переглянути разом?','Де ти бачиш нас через 5 років?','Яка дрібниця робить твій день кращим?','Що б ти хотів(-ла) змінити в наших вихідних?','Яке слово найкраще описує наші стосунки?','Коли ти зрозумів(-ла), що закохався(-лася)?','Який подарунок від мене тобі найбільше запам’ятався?','Що ми робимо краще, ніж будь-яка інша пара?','Яке місто ми маємо відкрити разом?','Що тебе смішить у мені найбільше?','Яку пригоду ти хочеш пережити зі мною?','За що ти вдячний(-на) мені цього тижня?','Яким має бути наш дім мрії?','Яке наше «внутрішнє» слівце тобі найрідніше?','Що б ти сказав(-ла) нам із першого побачення?'];
+const IDEAS=['Кава на Площі Ринок і прогулянка до Ратуші','Захід сонця на Високому Замку','Пікнік у Стрийському парку','Майстер-клас у шоколадній майстерні','Вечір на ковзанці, а потім глінтвейн','Кіно вдома під пледом і з попкорном','Ліпимо вареники разом','Сніданок у ліжко без телефонів','Прогулянка Личаківським з фотоапаратом','Велопрогулянка в Шевченківському гаю','Поїздка до озера в Брюховичах','Одноденна поїздка в Олеський замок','Квест-кімната удвох','Вистава в Оперному театрі','Вечір настільних ігор','Танці на кухні під наш плейлист','Готуємо страву, якої ніхто з нас не пробував','Вечір листів: пишемо одне одному від руки','Фотосесія в старому місті','Морозиво й прогулянка нічним Львовом','Спільний плейлист на рік уперед','Вечеря при свічках удома','Дегустація кави в Копальні кави','Ранкова пробіжка і сніданок у кав’ярні'];
+const dayIdx=()=>Math.floor(Date.now()/DAY);
+let ideaShift=0;
+function renderQ(){$('#qCard').innerHTML=`<div class="lbl">Питання дня для вас двох</div><p>${QS[dayIdx()%QS.length]}</p>`;}
+function renderIdea(){const t=IDEAS[(dayIdx()+ideaShift)%IDEAS.length];
+ $('#ideaCard').innerHTML=`<div class="lbl">Ідея для побачення · Львів</div><h3 class="serif">${esc(t)}</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn soft" id="ideaNext">🎲 Інша</button><button class="btn soft" id="ideaAdd">✨ У мрії</button></div>`;
+ $('#ideaNext').onclick=()=>{ideaShift++;renderIdea();};
+ $('#ideaAdd').onclick=()=>safe(store.add('dreams',{text:t,cat:'date',done:false,who:me()??0,ts:Date.now()}),'Додано в мрії ✨');}
+
+/* ---------- MEMORIES ---------- */
+let memFilter='all';
+function photoTag(x,cls){const src=x.photo&&x.photo.id?'/_blob/'+encodeURIComponent(x.photo.id):x.photo&&x.photo.data&&String(x.photo.data).startsWith('data:image/')?x.photo.data:'';return src?`<img class="${cls}" src="${esc(src)}" alt="" loading="lazy">`:'';}
+function renderMem(){
+ const F=[['all','Усі'],['fav','❤️ Улюблені'],['ph','📷 З фото']];
+ $('#memF').innerHTML=F.map(([k,t])=>`<button class="chip ${memFilter===k?'on':''}" data-mf="${k}">${t}</button>`).join('');
+ let list=[...S.data.memories].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.ts||0)-(a.ts||0));
+ if(memFilter==='fav')list=list.filter(x=>x.fav);if(memFilter==='ph')list=list.filter(x=>x.photo);
+ if(!list.length){$('#memList').innerHTML=`<div class="empty"><b>📸</b>Тут буде ваша історія. Додай перший спогад: перше побачення, поїздку чи просто гарний вечір.<div style="margin-top:14px"><button class="btn pri" data-add="mem">Додати спогад</button></div></div>`;return;}
+ let h='',cur='';
+ list.forEach(x=>{const d=parse(x.date)||new Date(x.ts);const k=MONN[d.getMonth()]+' '+d.getFullYear();if(k!==cur){cur=k;h+=`<div class="month serif">${k}</div>`;}
+  h+=`<div class="card mem">${photoTag(x,'')||`<div class="noimg">${esc(x.mood||'💞')}</div>`}<div class="acts"><button data-fav="${esc(x.id)}">${x.fav?'❤️':'🤍'}</button><button data-mdel="${esc(x.id)}">🗑</button></div>
+  <div class="body"><h3 class="serif">${esc(x.mood||'')} ${esc(x.title)}</h3><div class="meta">${nice(d)}${x.place?' · 📍 '+esc(x.place):''} · додав(-ла) ${esc(names()[x.who]||'')}</div>${x.note?`<p>${esc(x.note)}</p>`:''}</div></div>`;});
+ $('#memList').innerHTML=h;
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-mf],[data-fav],[data-mdel],[data-df],[data-dck],[data-ddel],[data-dtdel],[data-add],[data-p],[data-pdel],[data-pgo],[data-qj],[data-qo]');if(!t)return;
+ if(t.dataset.mf){memFilter=t.dataset.mf;renderMem();}
+ else if(t.dataset.fav){const x=S.data.memories.find(r=>r.id===t.dataset.fav);if(x){const o={...x};delete o.id;o.fav=!x.fav;safe(store.set('memories',x.id,o));}}
+ else if(t.dataset.mdel){if(confirm('Видалити цей спогад?'))safe(store.del('memories',t.dataset.mdel),'Видалено');}
+ else if(t.dataset.df){dreamFilter=t.dataset.df;renderDreams();}
+ else if(t.dataset.dck){const x=S.data.dreams.find(r=>r.id===t.dataset.dck);if(x){const o={...x};delete o.id;o.done=!x.done;o.doneAt=o.done?Date.now():null;safe(store.set('dreams',x.id,o));if(o.done){burst(e.clientX,e.clientY,10);toast('Мрію здійснено! Додай спогад про це 📸');}}}
+ else if(t.dataset.ddel){if(confirm('Видалити?'))safe(store.del('dreams',t.dataset.ddel));}
+ else if(t.dataset.dtdel){if(confirm('Видалити дату?'))safe(store.del('dates',t.dataset.dtdel));}
+ else if(t.dataset.add){openAdd(t.dataset.add);}
+ else if(t.dataset.p){go(t.dataset.p);}
+ else if(t.dataset.pdel){if(confirm('Видалити це місце з мапи?')){safe(store.del('places',t.dataset.pdel),'Видалено');mapObj&&mapObj.closePopup();}}
+ else if(t.dataset.pgo){const x=S.data.places.find(r=>r.id===t.dataset.pgo);if(x&&mapObj){mapObj.flyTo([x.lat,x.lng],16,{duration:.8});setTimeout(()=>{const mk=pinById[x.id];mk&&mk.openPopup();},850);}}
+ else if(t.dataset.qj){const [qid,v]=t.dataset.qj.split(':');qSave(qid,{['k'+me()]:v==='1'});if(v==='1')burst(e.clientX,e.clientY,6);}
+ else if(t.dataset.qo){qOpen=t.dataset.qo;renderQuiz();scrollTo({top:0,behavior:'smooth'});}
+});
+
+/* ---------- DREAMS ---------- */
+const CATS={trip:['✈️','Подорожі'],date:['🍷','Побачення'],do:['🌟','Зробити разом'],buy:['🏡','Купити / дім'],other:['💫','Інше']};
+let dreamFilter='all';
+function renderDreams(){
+ const all=S.data.dreams,done=all.filter(x=>x.done).length,p=all.length?done/all.length:0;
+ $('#dreamTop').innerHTML=`<div class="lbl">Наш прогрес</div><div style="display:flex;align-items:baseline;gap:8px;margin-top:6px"><b class="serif" style="font-size:40px;line-height:1">${done}</b><span class="muted">з ${all.length} ${plural(all.length,'мрії','мрій','мрій')} здійснено</span></div><div class="prog"><i style="width:${p*100}%"></i></div>`;
+ $('#dreamF').innerHTML=[['all','Усі'],...Object.entries(CATS).map(([k,v])=>[k,v[0]+' '+v[1]]),['done','✓ Здійснені']].map(([k,t])=>`<button class="chip ${dreamFilter===k?'on':''}" data-df="${k}">${t}</button>`).join('');
+ let list=[...all];if(dreamFilter==='done')list=list.filter(x=>x.done);else if(dreamFilter!=='all')list=list.filter(x=>x.cat===dreamFilter);
+ list.sort((a,b)=>(a.done-b.done)||(b.ts||0)-(a.ts||0));
+ $('#dreamList').innerHTML=list.length?list.map(x=>`<div class="dr ${x.done?'done':''}"><button class="ck" data-dck="${esc(x.id)}" aria-label="Відмітити">${x.done?'✓':''}</button><div class="tx">${esc(x.text)}<small>${(CATS[x.cat]||CATS.other).join(' ')}${x.done&&x.doneAt?' · здійснено '+new Date(x.doneAt).toLocaleDateString('uk-UA'):''}</small></div><button class="del" data-ddel="${esc(x.id)}" aria-label="Видалити">×</button></div>`).join('')
+  :`<div class="empty"><b>✨</b>Запишіть, куди хочете поїхати, що спробувати і що зробити разом.<div style="margin-top:14px"><button class="btn pri" data-add="dream">Додати мрію</button></div></div>`;
+}
+
+/* ---------- DATES ---------- */
+function nextOcc(x){const d=parse(x.date);if(!d)return null;const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());if(!x.yearly)return d;let n=new Date(t0.getFullYear(),d.getMonth(),d.getDate());if(n<t0)n=new Date(t0.getFullYear()+1,d.getMonth(),d.getDate());return n;}
+function renderDates(){
+ const t0=new Date();t0.setHours(0,0,0,0);
+ let items=S.data.dates.map(x=>({...x,n:nextOcc(x)})).filter(x=>x.n);
+ const s=since();if(s){const ev=milestones(s).filter(e=>e.d>=t0).slice(0,3);ev.forEach(e=>items.push({auto:1,title:e.l,emoji:e.k==='y'?'💍':e.k==='m'?'🌸':'🎉',n:e.d}));}
+ items=items.filter(x=>x.n>=t0||!x.yearly).sort((a,b)=>{const pa=a.n<t0?1:0,pb=b.n<t0?1:0;return pa-pb||a.n-b.n;});
+ $('#dateList').innerHTML=items.length?items.map(x=>{const dl=Math.round((x.n-t0)/DAY);const past=dl<0;
+  return `<div class="dt"><div class="em">${esc(x.emoji||'📅')}</div><div class="tx"><b>${esc(x.title)}</b><span>${nice(x.n)}${x.auto?' · автоматично':x.yearly?' · щороку':''}</span></div><div class="left">${dl===0?'<b>🎉</b><span>сьогодні!</span>':past?`<b>${-dl}</b><span>днів тому</span>`:`<b>${dl}</b><span>${plural(dl,'день','дні','днів')}</span>`}</div>${x.auto?'':`<button class="del muted" style="font-size:18px;padding:4px" data-dtdel="${esc(x.id)}">×</button>`}</div>`;}).join('')
+  :`<div class="empty"><b>📅</b>Дні народження, річниці, поїздки — додай, і тут буде відлік.</div>`;
+}
+function renderNotes(){
+ const m=me(),list=[...S.data.notes].sort((a,b)=>(a.ts||0)-(b.ts||0)).slice(-40);
+ $('#noteList').innerHTML=list.length?list.map(n=>`<div class="n ${n.who===m?'me':'them'}">${esc(n.text)}<small>${esc(names()[n.who]||'')} · ${new Date(n.ts).toLocaleString('uk-UA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div>`).join('')
+  :`<div class="empty">Тут ваші записки одне одному 💌</div>`;
+}
+
+/* ---------- FEATURE CARDS ---------- */
+function renderFeat(){
+ const np=S.data.places.length,m=me()??0,qd=S.data.quiz.filter(q=>q['k'+m]!==undefined).length,ok=S.data.quiz.filter(q=>q['k'+m]===true).length;
+ const pend=S.data.quiz.filter(q=>q['a'+(1-m)]&&q['g'+m]&&q['k'+m]===undefined).length;
+ $('#feat').innerHTML=`<button data-p="map"><b>🗺️</b><span>Наша мапа</span><small>${np?np+' '+plural(np,'місце','місця','місць'):'позначте ваші місця'}</small></button>
+ <button data-p="quiz"><b>🎯</b><span>Наскільки ти мене знаєш</span><small>${pend?'💌 '+pend+' '+plural(pend,'нова відповідь','нові відповіді','нових відповідей'):qd?'вгадано '+ok+' з '+qd:'гра для вас двох'}</small></button>`;
+}
+
+/* ---------- MAP ---------- */
+let mapObj=null,markers=null,pinById={},mapFitted=false;
+function loadLeaflet(){if(window.L)return Promise.resolve();return new Promise((res,rej)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(l);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});}
+async function initMap(){
+ try{await loadLeaflet();}catch(e){$('#map').innerHTML='<div class="empty" style="padding-top:40%">Мапа не завантажилась. Перевір інтернет.</div>';return;}
+ if(!mapObj){
+  mapObj=L.map('map',{zoomControl:false}).setView([49.8397,24.0297],13);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap, © CARTO',subdomains:'abcd',maxZoom:19}).addTo(mapObj);
+  markers=L.layerGroup().addTo(mapObj);
+  mapObj.on('click',e=>openPlace(e.latlng.lat,e.latlng.lng));
+ }
+ setTimeout(()=>{mapObj.invalidateSize();drawPins();},120);
+}
+function drawPins(){
+ if(!mapObj)return;markers.clearLayers();pinById={};
+ const ps=S.data.places;
+ ps.forEach(x=>{
+  const mk=L.marker([x.lat,x.lng],{icon:L.divIcon({className:'',html:`<div class="pin"><i>${esc(x.emoji||'📍')}</i></div>`,iconSize:[38,38],iconAnchor:[4,36],popupAnchor:[14,-34]})});
+  const d=parse(x.date);
+  mk.bindPopup(`<b>${esc(x.emoji||'📍')} ${esc(x.name)}</b>${d?'<br><span style="color:#9a858b">'+nice(d)+'</span>':''}${x.note?'<br>'+esc(x.note):''}<br><button data-pdel="${esc(x.id)}" style="margin-top:8px;color:#e46f8a;font-weight:600">Видалити</button>`);
+  mk.addTo(markers);pinById[x.id]=mk;
+ });
+ if(!mapFitted&&ps.length){mapFitted=true;if(ps.length===1)mapObj.setView([ps[0].lat,ps[0].lng],15);else mapObj.fitBounds(L.latLngBounds(ps.map(x=>[x.lat,x.lng])),{padding:[40,40],maxZoom:15});}
+}
+function renderPlaces(){
+ const ps=[...S.data.places].sort((a,b)=>(b.ts||0)-(a.ts||0));
+ $('#placeList').innerHTML=ps.map(x=>`<button class="chip" data-pgo="${esc(x.id)}">${esc(x.emoji||'📍')} ${esc(x.name)}</button>`).join('');
+ if(mapObj&&$('#p-map').classList.contains('on'))drawPins();
+}
+const PEMO=['📍','💋','☕','🍕','🌳','🎬','🏠','✈️','🍷','⛪','🎡','🌅'];
+function openPlace(lat,lng){
+ if(me()===null&&couple()){openWho();return;}
+ openSheet(`<h2 class="serif">Наше місце 📍</h2>
+ <div class="f"><label>Назва</label><input id="plN" maxlength="60" placeholder="Перше побачення, наша кав’ярня…"></div>
+ <div class="row2"><div class="f"><label>Дата (не обов’язково)</label><input id="plD" type="date"></div><div class="f"><label>Нотатка</label><input id="plT" maxlength="120" placeholder="Що тут було"></div></div>
+ <div class="f"><label>Значок</label><div class="emo" id="plE">${PEMO.map((m,i)=>`<button type="button" class="${i?'':'on'}">${m}</button>`).join('')}</div></div>
+ <button class="btn pri w" id="plS">Додати на мапу</button>`,()=>{
+  $('#plE').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#plE button').forEach(x=>x.classList.toggle('on',x===b));};
+  $('#plS').onclick=()=>{const n=$('#plN').value.trim();if(!n)return toast('Назви місце');closeSheet();
+   safe(store.add('places',{name:n,date:$('#plD').value||'',note:$('#plT').value.trim(),emoji:$('#plE .on').textContent,lat:+lat.toFixed(6),lng:+lng.toFixed(6),who:me()??0,ts:Date.now()}),'Місце додано 📍');};
+ });
+}
+$('#hereBtn').onclick=()=>{
+ if(!navigator.geolocation)return toast('Геолокація недоступна');
+ toast('Шукаю, де ви…');
+ navigator.geolocation.getCurrentPosition(p=>{const{latitude:a,longitude:b}=p.coords;mapObj&&mapObj.flyTo([a,b],16);openPlace(a,b);},()=>toast('Дозволь доступ до геолокації в налаштуваннях'),{enableHighAccuracy:true,timeout:10000});
+};
+
+/* ---------- QUIZ ---------- */
+const QZ=['Улюблена страва?','Улюблений колір?','Країна мрії для подорожі?','Улюблений фільм або серіал?','Що найбільше дратує?','Улюблена пора року?','Улюблений напій?','Чого найбільше боїться?','Пісня, яку зараз слухає найчастіше?','Ідеальний подарунок?','Улюблена тварина?','Сова чи жайворонок?','Солодке чи солоне?','Море чи гори?','Ким мріяв(-ла) стати в дитинстві?','Улюблене місце у Львові?','Що з’їсть першим після важкого дня?','Улюблений смайлик?','Яку суперздатність обрав(-ла) б?','Що робить щасливим за 5 хвилин?','Улюблена квітка?','Найкращий спогад дитинства?','Ідеальний вихідний — це…','Що ніколи не з’їсть?'];
+const qDoc=i=>S.data.quiz.find(r=>r.id==='q'+i)||{};
+let qOpen=null;
+async function qSave(qid,patch){const cur={...(S.data.quiz.find(r=>r.id===qid)||{})};delete cur.id;await safe(store.set('quiz',qid,{...cur,...patch,ts:Date.now()}));}
+function renderQuiz(){
+ const m=me()??0,p=1-m,P=partner(),M=names()[m];
+ const mine=S.data.quiz.filter(q=>q['k'+m]===true).length,mineT=S.data.quiz.filter(q=>q['k'+m]!==undefined).length;
+ const hers=S.data.quiz.filter(q=>q['k'+p]===true).length,hersT=S.data.quiz.filter(q=>q['k'+p]!==undefined).length;
+ $('#qzTop').innerHTML=`<div class="lbl">Рахунок</div><div class="score" style="margin-top:10px"><div><b>${mine}<span style="font-size:16px">/${mineT}</span></b><span>${esc(M)} вгадав(-ла)</span></div><div><b>${hers}<span style="font-size:16px">/${hersT}</span></b><span>${esc(P)} вгадав(-ла)</span></div></div>
+ <p class="muted" style="font-size:12.5px;margin-top:10px">Кожен відповідає про себе і вгадує відповідь іншого. Коли обоє відповіли — відкривається, хто вгадав.</p>`;
+ // current question
+ let idx=qOpen?+qOpen.slice(1):QZ.findIndex((_,i)=>{const d=qDoc(i);return !d['a'+m]||!d['g'+m];});
+ const busy=document.activeElement&&$('#qzBody').contains(document.activeElement)&&document.activeElement.tagName==='INPUT';
+ if(busy){}
+ else if(idx>=0&&idx<QZ.length){
+  const d=qDoc(idx),needA=!d['a'+m],needG=!d['g'+m];
+  if(!needA&&!needG&&qOpen){qOpen=null;return renderQuiz();}
+  $('#qzBody').innerHTML=`<div class="lbl">Питання ${idx+1} з ${QZ.length}</div><h3 class="serif">${esc(QZ[idx])}</h3>
+   ${needA?`<div class="f"><label>Твоя відповідь (про себе)</label><input id="qA" maxlength="80"></div>`:''}
+   ${needG?`<div class="f"><label>Як думаєш, що відповість ${esc(P)}?</label><input id="qG" maxlength="80"></div>`:''}
+   <button class="btn pri w" id="qSv">Відповісти</button>`;
+  $('#qSv').onclick=async()=>{const a=$('#qA')?$('#qA').value.trim():'',g=$('#qG')?$('#qG').value.trim():'';
+   if((needA&&!a)||(needG&&!g))return toast('Заповни обидва поля');
+   const patch={};if(needA)patch['a'+m]=a;if(needG)patch['g'+m]=g;qOpen=null;await qSave('q'+idx,patch);
+   const d2=qDoc(idx);toast(d2['a'+p]?'Відповідь '+P+' вже є — перевір нижче 👇':'Збережено! Чекаємо на '+acc(P));};
+ }else $('#qzBody').innerHTML=`<div class="empty"><b>🏆</b>Ти відповів(-ла) на всі питання! Чекаємо, поки ${esc(P)} теж відповість.</div>`;
+ // list of revealed / pending
+ const rows=[];
+ QZ.forEach((q,i)=>{const d=qDoc(i);
+  if(d['a'+p]&&d['g'+m]){const k=d['k'+m];
+   rows.push(`<div class="qrow ${k===undefined?'new':''}"><b>${esc(q)}</b><div class="ans"><div><small>Ти думав(-ла)</small>${esc(d['g'+m])}</div><div><small>${esc(P)} відповів(-ла)</small>${esc(d['a'+p])}</div></div>
+   ${k===undefined?`<div class="judge"><button data-qj="q${i}:1" style="background:#e3f5ea;color:#2a8a52">✓ Вгадав(-ла)</button><button data-qj="q${i}:0" style="background:#fdeaea;color:#c2504b">✗ Ні</button></div>`:`<div style="margin-top:6px;font-size:12.5px;color:${k?'#2a8a52':'#c2504b'}">${k?'✓ Вгадано':'✗ Не вгадано'}</div>`}</div>`);}
+  else if(d['a'+m]&&d['g'+m]&&!d['a'+p])rows.push(`<div class="qrow" style="opacity:.6"><b>${esc(q)}</b><span class="muted" style="font-size:12.5px">Чекаємо на відповідь ${esc(gen(P))}…</span></div>`);
+ });
+ $('#qzList').innerHTML=rows.length?`<div class="month serif">Відповіді</div>`+rows.join(''):'';
+}
+
+/* ---------- RENDER ---------- */
+function render(){renderFeat();renderPlaces();renderQuiz();renderHero();renderMs();renderStats();renderHearts();renderNote();renderOTD();renderQ();if(!$('#ideaCard').innerHTML)renderIdea();renderMem();renderDreams();renderDates();renderNotes();}
+function go(p){$$('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));$$('nav [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));scrollTo(0,0);if(p==='map')initMap();}
+
+/* ---------- SHEETS ---------- */
+function openSheet(html,onOpen){$('#sheetIn').innerHTML=html;$('#scrim').classList.add('on');$('#sheet').classList.add('on');onOpen&&onOpen();}
+function closeSheet(){$('#scrim').classList.remove('on');$('#sheet').classList.remove('on');}
+$('#scrim').onclick=closeSheet;
+$('#plus').onclick=()=>openSheet(`<h2 class="serif">Що додамо?</h2><div class="addMenu">
+ <button data-add="mem"><b>📸</b><span>Спогад</span><div class="muted" style="font-size:12px">фото й історія</div></button>
+ <button data-add="dream"><b>✨</b><span>Мрія</span><div class="muted" style="font-size:12px">план на майбутнє</div></button>
+ <button data-add="date"><b>📅</b><span>Дата</span><div class="muted" style="font-size:12px">з відліком днів</div></button>
+ <button data-add="note"><b>💌</b><span>Записка</span><div class="muted" style="font-size:12px">для коханої людини</div></button></div>`);
+const MOODS=['💞','🥰','😂','🌅','✈️','🍷','🎉','🏔️','☕','🌧️'];
+let pendingPhoto=null;
+function openAdd(k){
+ if(me()===null&&couple()){openWho();return;}
+ if(k==='mem'){pendingPhoto=null;
+  openSheet(`<h2 class="serif">Новий спогад</h2>
+  <label class="photoPick" id="pp">📷 Додати фото</label>
+  <div class="f" style="margin-top:12px"><label>Назва</label><input id="mT" maxlength="80" placeholder="Перше побачення, поїздка в Карпати…"></div>
+  <div class="row2"><div class="f"><label>Дата</label><input id="mD" type="date" value="${ymd(new Date())}"></div><div class="f"><label>Місце</label><input id="mP" maxlength="60" placeholder="Львів"></div></div>
+  <div class="f"><label>Настрій</label><div class="emo" id="mE">${MOODS.map((m,i)=>`<button type="button" class="${i?'':'on'}">${m}</button>`).join('')}</div></div>
+  <div class="f"><label>Історія</label><textarea id="mN" maxlength="2000" placeholder="Що запам’яталось найбільше?"></textarea></div>
+  <button class="btn pri w" id="mSave">Зберегти спогад</button>`,()=>{
+   $('#pp').onclick=()=>$('#file').click();
+   $('#mE').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#mE button').forEach(x=>x.classList.toggle('on',x===b));};
+   $('#mSave').onclick=saveMem;});}
+ else if(k==='dream'){openSheet(`<h2 class="serif">Нова мрія</h2>
+  <div class="f"><label>Що хочете зробити?</label><input id="dT" maxlength="120" placeholder="Поїхати в Італію, стрибнути з парашутом…"></div>
+  <div class="f"><label>Категорія</label><div class="emo" id="dC" style="gap:8px">${Object.entries(CATS).map(([c,v],i)=>`<button type="button" data-c="${c}" class="${i?'':'on'}" style="width:auto;padding:0 12px;font-size:14px">${v[0]} ${v[1]}</button>`).join('')}</div></div>
+  <button class="btn pri w" id="dSave">Додати</button>`,()=>{
+   $('#dC').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#dC button').forEach(x=>x.classList.toggle('on',x===b));};
+   $('#dT').focus();
+   $('#dSave').onclick=()=>{const t=$('#dT').value.trim();if(!t)return toast('Напиши мрію');const c=$('#dC .on').dataset.c;closeSheet();safe(store.add('dreams',{text:t,cat:c,done:false,who:me()??0,ts:Date.now()}),'Мрію додано ✨');};});}
+ else if(k==='date'){openSheet(`<h2 class="serif">Важлива дата</h2>
+  <div class="f"><label>Назва</label><input id="tT" maxlength="80" placeholder="День народження Христини"></div>
+  <div class="row2"><div class="f"><label>Дата</label><input id="tD" type="date"></div><div class="f"><label>Повторювати</label><select id="tY"><option value="1">Щороку</option><option value="0">Один раз</option></select></div></div>
+  <div class="f"><label>Іконка</label><div class="emo" id="tE">${['🎂','💍','✈️','🎄','🎓','🎁','🎉','📅'].map((m,i)=>`<button type="button" class="${i?'':'on'}">${m}</button>`).join('')}</div></div>
+  <button class="btn pri w" id="tSave">Зберегти</button>`,()=>{
+   $('#tE').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tE button').forEach(x=>x.classList.toggle('on',x===b));};
+   $('#tSave').onclick=()=>{const t=$('#tT').value.trim(),d=$('#tD').value;if(!t||!d)return toast('Вкажи назву і дату');closeSheet();safe(store.add('dates',{title:t,date:d,yearly:$('#tY').value==='1',emoji:$('#tE .on').textContent,who:me()??0,ts:Date.now()}),'Дату збережено 📅');};});}
+ else if(k==='note'){openSheet(`<h2 class="serif">Записка для ${esc(partner())}</h2>
+  <div class="f"><textarea id="nT" maxlength="500" placeholder="Напиши щось тепле…"></textarea></div>
+  <div class="emo" id="nQ" style="margin-bottom:14px">${['Сумую 🥺','Кохаю тебе ❤️','Ти найкраща 🌸','Обійми мене 🤗','Пишаюсь тобою ✨'].map(t=>`<button type="button" style="width:auto;padding:0 12px;font-size:13px">${t}</button>`).join('')}</div>
+  <button class="btn pri w" id="nSave">Надіслати 💌</button>`,()=>{
+   if(me()===1)$$('#nQ button').forEach(b=>{if(b.textContent.startsWith('Ти найкраща'))b.textContent='Ти найкращий 🌸';});
+   $('#nQ').onclick=e=>{const b=e.target.closest('button');if(b)$('#nT').value=($('#nT').value+' '+b.textContent).trim();};
+   $('#nSave').onclick=()=>{const t=$('#nT').value.trim();if(!t)return;closeSheet();safe(store.add('notes',{text:t,who:me()??0,ts:Date.now()}),'Записку надіслано 💌');burst(innerWidth/2,innerHeight*.6,6);};});}
+}
+$('#file').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const blob=await shrink(f,S.assets?1600:1000,S.assets?.85:.72);pendingPhoto=blob;const u=URL.createObjectURL(blob);const pp=$('#pp');if(pp)pp.innerHTML=`<img src="${u}" alt="">`;}
+ catch(err){toast('Не вдалося відкрити фото');}
+};
+function shrink(file,max,q){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(),'image/jpeg',q);URL.revokeObjectURL(img.src);};img.onerror=rej;img.src=URL.createObjectURL(file);});}
+const blobToData=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b);});
+async function saveMem(){
+ const t=$('#mT').value.trim();if(!t)return toast('Дай спогаду назву');
+ const btn=$('#mSave');btn.disabled=true;btn.textContent='Зберігаю…';
+ const o={title:t,date:$('#mD').value||ymd(new Date()),place:$('#mP').value.trim(),note:$('#mN').value.trim(),mood:$('#mE .on').textContent,fav:false,who:me()??0,ts:Date.now()};
+ try{
+  if(pendingPhoto){
+   if(S.assets){const r=await S.assets.upload(pendingPhoto);o.photo={id:r.id};}
+   else{let d=await blobToData(pendingPhoto);if(d.length>850000){const im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=d;});const c=document.createElement('canvas'),k=Math.min(1,700/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',.6);}o.photo={data:d};}
+  }
+  await store.add('memories',o);closeSheet();toast('Спогад збережено 📸');burst(innerWidth/2,innerHeight*.5,8);go('mem');
+ }catch(err){console.warn(err);btn.disabled=false;btn.textContent='Зберегти спогад';toast(err&&err.code==='quota_exceeded'?'Сховище заповнене':'Не вдалося зберегти, спробуй ще раз');}
+}
+
+/* ---------- SETUP / WHO ---------- */
+function openSetup(first){
+ const c=couple()||{},[a,b]=c.names||['Максим','Христина'];
+ openSheet(`<h2 class="serif">${first?'Ласкаво просимо 💞':'Налаштування'}</h2>
+  ${first?'<p class="muted" style="margin:-6px 0 14px">Кілька деталей — і починаємо рахувати ваш час разом.</p>':''}
+  <div class="row2"><div class="f"><label>Він</label><input id="sA" maxlength="24" value="${esc(a)}"></div><div class="f"><label>Вона</label><input id="sB" maxlength="24" value="${esc(b)}"></div></div>
+  <div class="f"><label>Коли все почалось?</label><input id="sD" type="date" value="${esc(c.start||'')}"></div>
+  <div class="f"><label>Хто користується цим телефоном?</label><div class="who" id="sW"><button type="button" data-w="0" class="${me()!==1?'on':''}">${esc(a)}</button><button type="button" data-w="1" class="${me()===1?'on':''}">${esc(b)}</button></div></div>
+  <button class="btn pri w" id="sSave">Зберегти</button>
+  ${inClaude()?'':S.fire?'<button class="btn soft w" id="sShare" style="margin-top:10px">💌 Запросити в спільну програму</button><p class="muted" style="font-size:12px;margin-top:8px;text-align:center">Синхронізація увімкнена ✓</p>':'<button class="btn soft w" id="sPair" style="margin-top:10px">💞 Увімкнути спільну програму</button>'}`,()=>{
+  if($('#sShare'))$('#sShare').onclick=openShare;
+  if($('#sPair'))$('#sPair').onclick=()=>{localStorage.removeItem('mylove-nosync');openPair();};
+  $('#sW').onclick=e=>{const x=e.target.closest('button');if(!x)return;$$('#sW button').forEach(y=>y.classList.toggle('on',y===x));};
+  $('#sSave').onclick=async()=>{
+   const A=$('#sA').value.trim()||'Він',B=$('#sB').value.trim()||'Вона',D=$('#sD').value;
+   if(!D)return toast('Вкажи дату початку стосунків');
+   localStorage.setItem('mylove-me',$('#sW .on').dataset.w);
+   const cur=couple();if(!cur||cur.start!==D||String(cur.names)!==String([A,B]))await safe(store.set('couple','main',{names:[A,B],start:D,ts:Date.now()}));
+   closeSheet();render();toast('Збережено 💞');
+   if(S.fire&&!localStorage.getItem('mylove-shared')){localStorage.setItem('mylove-shared','1');setTimeout(openShare,500);}};});
+}
+function openWho(){const [a,b]=names();openSheet(`<h2 class="serif">Хто ти? 💞</h2><p class="muted" style="margin:-6px 0 6px">Щоб записки й серця йшли від тебе.</p><div class="who" id="wW"><button data-w="0">${esc(a)}</button><button data-w="1">${esc(b)}</button></div>`,()=>{
+ $('#wW').onclick=e=>{const x=e.target.closest('button');if(!x)return;localStorage.setItem('mylove-me',x.dataset.w);closeSheet();render();toast('Привіт, '+names()[+x.dataset.w]+' 💗');};});}
+$('#setBtn').onclick=()=>openSetup(false);
+
+/* boot */
+render();setInterval(tick,1000);setInterval(()=>{renderMs();},60000);
+boot();
+})();
+</script>
+</body>
+</html>
